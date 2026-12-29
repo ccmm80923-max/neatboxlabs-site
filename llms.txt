@@ -1,0 +1,20 @@
+# NeatBoxLabs
+
+> Independent software studio building lightweight, privacy-first browser extensions and web utilities for creators, educators, and researchers.
+
+- Website: https://neatboxlabs.com/
+- Support: support@neatboxlabs.com
+- Privacy Overview: https://neatboxlabs.com/privacy.html
+
+## Products
+
+- [QuickBlur](https://quickblur.neatboxlabs.com/): Real-time privacy shield for screen sharing, product demos, and video recording. Lightweight Chrome & Edge extension with local browser processing and no account required.
+  - Chrome Web Store: https://chromewebstore.google.com/detail/quickblur/iffjeohfoloolojlfocplgpfenipojfb
+  - Privacy Policy: https://quickblur.neatboxlabs.com/privacy.html
+
+- [CleanScript](https://cleanscript.neatboxlabs.com/): Local YouTube transcript extractor, filtered comment exporter (CSV / Markdown), and one-click AI Research Packs for ChatGPT, Gemini, Claude, and NotebookLM. Chrome & Edge extension.
+  - Chrome Web Store: https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc
+  - Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/fekbjhiifmgboocldbpinncngfdbmmje
+  - Privacy Policy: https://cleanscript.neatboxlabs.com/privacy.html
+
+- [TermNote](https://termnote.neatboxlabs.com/): Glossary-locked bilingual subtitle (SRT/VTT) and timestamped Markdown study-notes web app. Combines preset industry glossaries, 5-second AI live term extraction, and timecode-exact export.
