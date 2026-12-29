@@ -121,7 +121,7 @@
       scroll-behavior: smooth;
       background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", "Malgun Gothic", Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -204,31 +204,127 @@
       color: var(--text);
     }
 
-    .lang-toggle {
+    /* Globe Language Dropdown */
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-trigger {
       display: inline-flex;
       align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      font-size: 12px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 600;
-      transition: background 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
-    .lang-btn.active {
-      background: #27272a;
+    .lang-trigger:hover,
+    .lang-switcher.open .lang-trigger {
+      border-color: var(--border-strong);
+      background: #18181e;
       color: var(--text);
+    }
+
+    .lang-trigger:focus-visible {
+      outline: 2px solid var(--qb-accent);
+      outline-offset: 2px;
+    }
+
+    .lang-globe {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .lang-chevron {
+      width: 12px;
+      height: 12px;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .lang-switcher.open .lang-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 168px;
+      padding: 6px;
+      border-radius: 12px;
+      background: rgba(19, 19, 24, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 80;
+    }
+
+    .lang-switcher.open .lang-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .lang-option.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .lang-check {
+      width: 14px;
+      height: 14px;
+      color: var(--cs-accent);
+      opacity: 0;
+      flex-shrink: 0;
+    }
+
+    .lang-option.active .lang-check {
+      opacity: 1;
     }
 
     /* Hero */
@@ -260,11 +356,11 @@
     }
 
     .hero h1 {
-      font-size: clamp(34px, 5.2vw, 54px);
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.12;
-      max-width: 780px;
+      line-height: 1.15;
+      max-width: 820px;
       margin: 0 auto 20px;
       background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
       -webkit-background-clip: text;
@@ -274,7 +370,7 @@
     .hero p {
       font-size: clamp(16px, 2vw, 18px);
       color: var(--text-muted);
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto 32px;
       line-height: 1.65;
     }
@@ -356,7 +452,7 @@
     .section-sub {
       font-size: 14px;
       color: var(--text-muted);
-      max-width: 460px;
+      max-width: 480px;
     }
 
     /* Product Cards */
@@ -651,14 +747,14 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .nav-links {
         display: none;
       }
     }
   </style>
 </head>
-<body>
+<body data-page="home">
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="/" class="brand" aria-label="NeatBoxLabs Home">
@@ -672,9 +768,48 @@
           <a href="#support" data-i18n="nav.support">Support</a>
           <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a>
         </nav>
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <div class="lang-switcher" id="langSwitcher">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language: English">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langCurrentLabel">EN</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+            <button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en">
+              <span>English</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-CN">
+              <span>简体中文</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh-TW">
+              <span>繁體中文</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ja">
+              <span>日本語</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ko">
+              <span>한국어</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="de">
+              <span>Deutsch</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es">
+              <span>Español</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -693,7 +828,7 @@
         </p>
         <div class="hero-actions">
           <a href="#products" class="btn btn-primary" data-i18n="hero.ctaPrimary">Explore Products &darr;</a>
-          <a href="mailto:support@neatboxlabs.com" class="btn btn-secondary" data-i18n="hero.ctaSecondary">support@neatboxlabs.com</a>
+          <a href="mailto:support@neatboxlabs.com" class="btn btn-secondary">support@neatboxlabs.com</a>
         </div>
       </div>
     </section>
@@ -897,138 +1032,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var yearEl = document.getElementById("year");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      var translations = {
-        en: {
-          "nav.products": "Products",
-          "nav.principles": "Principles",
-          "nav.support": "Support",
-          "nav.privacy": "Privacy",
-          "hero.badge": "Independent Software Studio",
-          "hero.title": "Focused, privacy-first tools for creators & researchers.",
-          "hero.subtitle": "NeatBoxLabs builds lightweight browser extensions and web apps designed to solve one workflow cleanly — fast, local-first, and free from unnecessary bloat.",
-          "hero.ctaPrimary": "Explore Products ↓",
-          "hero.ctaSecondary": "support@neatboxlabs.com",
-          "products.kicker": "Products",
-          "products.title": "Tools by NeatBoxLabs",
-          "products.sub": "Every tool runs directly on its dedicated subdomain with transparent privacy policies and instant start.",
-          "qb.badge": "Chrome & Edge Extension",
-          "qb.tagline": "Real-time webpage privacy shield for screen sharing, live demos, and video recording.",
-          "qb.f1": "Click to blur sensitive emails, names, charts, or draw custom blur boxes",
-          "qb.f2": "Stays anchored inside scrollable apps like Gmail, Notion, Slack & YouTube Studio",
-          "qb.f3": "100% local browser processing with zero account required",
-          "qb.cta": "Visit QuickBlur",
-          "cs.badge": "Chrome & Edge Extension",
-          "cs.tagline": "Local YouTube transcript extractor, filtered comment exporter, and one-click AI Research Packs.",
-          "cs.f1": "Extract clean manual & auto YouTube captions into fluent paragraphs or [mm:ss] text",
-          "cs.f2": "Filter comments by likes, remove spam & duplicates, export CSV or Markdown",
-          "cs.f3": "Build structured AI Research Packs for ChatGPT, Gemini, Claude & NotebookLM",
-          "cs.cta": "Visit CleanScript",
-          "tn.badge": "Web App · PWA",
-          "tn.tagline": "Glossary-locked bilingual SRT/VTT subtitles and timestamped Markdown study notes.",
-          "tn.f1": "Lock proper nouns, AI acronyms & product models with preset or 5-second AI glossaries",
-          "tn.f2": "Upload SRT/VTT subtitles or podcast audio and preserve exact millisecond timecodes",
-          "tn.f3": "Export bilingual SRT/VTT subtitles and structured Markdown study notes",
-          "tn.cta": "Open TermNote",
-          "links.chromeStore": "Chrome Web Store",
-          "links.edgeStore": "Edge Add-ons",
-          "links.privacy": "Privacy",
-          "links.webApp": "termnote.neatboxlabs.com",
-          "principles.kicker": "How We Build",
-          "principles.title": "Our Studio Principles",
-          "p1.title": "Privacy by Default",
-          "p1.desc": "Our browser extensions run locally inside your browser with minimal permissions, no forced accounts, and no background tracking.",
-          "p2.title": "Single-Purpose Craft",
-          "p2.desc": "Each product focuses on one concrete pain point — privacy masking, YouTube research, or glossary-accurate bilingual notes — without bloated dashboards.",
-          "p3.title": "Transparent Licensing",
-          "p3.desc": "Generous free tiers so you can test every tool right away, paired with straightforward Pro upgrades handled via Creem and responsive email support.",
-          "support.title": "Need help, license support, or refund assistance?",
-          "support.desc": "Reach out anytime for Pro license activation help, refund requests, bug reports, feature feedback, or browser store verification inquiries.",
-          "support.privacyBtn": "Privacy Overview",
-          "footer.rights": "All rights reserved."
-        },
-        zh: {
-          "nav.products": "产品矩阵",
-          "nav.principles": "产品理念",
-          "nav.support": "支持与联系",
-          "nav.privacy": "隐私说明",
-          "hero.badge": "独立效率工具工作室",
-          "hero.title": "面向创作者与研究者的轻量、隐私优先工具集。",
-          "hero.subtitle": "NeatBoxLabs 专注于打造小而美的浏览器扩展与 Web 工具——本地优先、即开即用、不强迫注册，把每一个具体工作流做到干净利落。",
-          "hero.ctaPrimary": "浏览全部产品 ↓",
-          "hero.ctaSecondary": "support@neatboxlabs.com",
-          "products.kicker": "产品矩阵",
-          "products.title": "NeatBoxLabs 旗下工具",
-          "products.sub": "每款产品均托管在独立子域名，提供透明的隐私政策与免注册即时体验。",
-          "qb.badge": "Chrome & Edge 扩展",
-          "qb.tagline": "面向录屏、投屏与产品演示的网页实时隐私打码护盾。",
-          "qb.f1": "一键模糊邮箱、姓名、数据图表，或自由框选局部区域打码",
-          "qb.f2": "自动跟随 Gmail、Notion、Slack、YouTube Studio 等内部滚动容器",
-          "qb.f3": "100% 浏览器本地实时处理，无需登录账号",
-          "qb.cta": "访问 QuickBlur",
-          "cs.badge": "Chrome & Edge 扩展",
-          "cs.tagline": "YouTube 字幕清洗提取、高赞评论导出与一键 AI 研究资料包工具。",
-          "cs.f1": "提取并合并手动/自动字幕为流畅段落，支持切换 [mm:ss] 时间戳",
-          "cs.f2": "按点赞数筛选评论、自动去重与过滤广告链接，导出 CSV / Markdown",
-          "cs.f3": "一键生成适配 ChatGPT、Gemini、Claude 与 NotebookLM 的结构化研究包",
-          "cs.cta": "访问 CleanScript",
-          "tn.badge": "Web 应用 · PWA",
-          "tn.tagline": "专有名词锁定的双语 SRT/VTT 字幕与带时间戳 Markdown 讲义工具。",
-          "tn.f1": "结合预置行业词包与 5 秒 AI 抽活词，强制锁定产品型号与专业术语",
-          "tn.f2": "支持上传 SRT/VTT 字幕或播客音频，完整保留毫秒级原始时间轴",
-          "tn.f3": "导出双语 SRT/VTT 字幕与附带术语表的结构化 Markdown 学习讲义",
-          "tn.cta": "打开 TermNote",
-          "links.chromeStore": "Chrome 商店",
-          "links.edgeStore": "Edge 商店",
-          "links.privacy": "隐私政策",
-          "links.webApp": "termnote.neatboxlabs.com",
-          "principles.kicker": "构建原则",
-          "principles.title": "我们的产品理念",
-          "p1.title": "默认保护隐私",
-          "p1.desc": "浏览器扩展均采用最小权限与本地处理架构，不强制注册账号，不收集无关浏览数据。",
-          "p2.title": "专注单一场景",
-          "p2.desc": "每款工具只解决一个高频刚需——实时打码、YouTube 调研或锁词双语笔记，拒绝臃肿功能堆砌。",
-          "p3.title": "透明定价与支持",
-          "p3.desc": "提供充裕的免费版先体验再升级，Pro 授权由 Creem 安全处理，并由邮件直接响应售后与退款支持。",
-          "support.title": "需要帮助、授权激活或退款支持？",
-          "support.desc": "无论是 Pro 激活问题、退款申请、Bug 反馈、功能建议还是应用商店审核联系，欢迎随时发邮件联系我们。",
-          "support.privacyBtn": "隐私总览",
-          "footer.rights": "保留所有权利。"
-        }
-      };
-
-      function applyLang(lang) {
-        var dict = translations[lang] || translations.en;
-        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-        var nodes = document.querySelectorAll("[data-i18n]");
-        for (var i = 0; i < nodes.length; i++) {
-          var key = nodes[i].getAttribute("data-i18n");
-          if (dict[key]) nodes[i].textContent = dict[key];
-        }
-        var btns = document.querySelectorAll(".lang-btn");
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].classList.toggle("active", btns[j].getAttribute("data-lang") === lang);
-        }
-      }
-
-      var saved = null;
-      try { saved = localStorage.getItem("nbl_lang"); } catch (_) {}
-      var initial = saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
-      applyLang(initial);
-
-      var btns = document.querySelectorAll(".lang-btn");
-      for (var k = 0; k < btns.length; k++) {
-        btns[k].addEventListener("click", function () {
-          var lang = this.getAttribute("data-lang");
-          applyLang(lang);
-          try { localStorage.setItem("nbl_lang", lang); } catch (_) {}
-        });
-      }
-    })();
-  </script>
+  <script src="/assets/i18n.js"></script>
 </body>
 </html>
